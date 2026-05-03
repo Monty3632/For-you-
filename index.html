@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sicret massage 4you 💖</title>
+    
+    <!-- Stylish Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,700;1,900&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent: #ff4d6d;
+            --accent-light: #ff85a1;
+            --gold: #ffd700;
+            --bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at center, #1a0a1a 0%, #050505 100%);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND HEARTS --- */
+        #heart-container { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+        .heart { position: absolute; color: var(--accent); opacity: 0.3; animation: floatUp 5s linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(100vh) scale(0); } 100% { transform: translateY(-10vh) scale(1.2); } }
+
+        canvas#fw-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+        /* --- DECORATION: BALLOONS --- */
+        .balloon {
+            position: fixed; bottom: -150px; width: 50px; height: 70px;
+            border-radius: 50%; z-index: 45; pointer-events: none;
+            animation: floatUpBalloon 8s ease-in forwards;
+        }
+        .balloon::before {
+            content: ''; position: absolute; bottom: -40px; left: 50%;
+            width: 2px; height: 40px; background: rgba(255,255,255,0.2);
+        }
+        @keyframes floatUpBalloon {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* --- INTRO SCREEN --- */
+        #intro-screen {
+            position: fixed; inset: 0; background: black; z-index: 5000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .intro-text {
+            font-family: 'Dancing Script', cursive; font-size: 2.5rem;
+            background: linear-gradient(to right, #fff, var(--accent-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            padding: 20px;
+        }
+
+        /* --- BUTTONS --- */
+        .magical-btn {
+            background: transparent; border: 1px solid var(--accent);
+            padding: 12px 35px; border-radius: 100px; color: white;
+            font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
+            cursor: pointer; transition: 0.5s; position: relative;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.2);
+        }
+        .magical-btn:hover { background: var(--accent); box-shadow: 0 0 30px var(--accent); }
+
+        /* --- LOCK SCREEN --- */
+        #lock-screen {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 4000;
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .glass-box {
+            background: var(--card-bg); backdrop-filter: blur(15px); padding: 40px;
+            border-radius: 25px; border: 1px solid rgba(255,255,255,0.1);
+            text-align: center; width: 90%; max-width: 400px;
+        }
+        .secret-input {
+            width: 100%; background: transparent; border: none; border-bottom: 2px solid var(--accent);
+            color: white; font-size: 1.5rem; text-align: center; margin: 30px 0; outline: none;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* --- MAIN APP --- */
+        #main-app { display: none; position: relative; z-index: 10; }
+
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        
+        .title-elegant {
+            font-family: 'Playfair Display', serif; font-size: 4.5rem; font-style: italic;
+            background: linear-gradient(to bottom, #fff 30%, var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.4));
+        }
+
+        /* --- HERO PHOTO --- */
+        .hero-photo-container {
+            margin-top: 30px; position: relative;
+            width: 180px; height: 180px; border-radius: 50%; padding: 5px;
+            background: linear-gradient(45deg, var(--accent), var(--accent-light));
+            box-shadow: 0 0 25px rgba(255, 77, 109, 0.6);
+            animation: floatHero 3s ease-in-out infinite;
+        }
+        .hero-photo-container img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #050505; }
+        @keyframes floatHero { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* --- INTERACTIVE CAKE --- */
+        .cake-section { padding: 100px 20px; text-align: center; min-height: 100vh; }
+        .cake-container { position: relative; width: 250px; height: 200px; margin: 0 auto; cursor: pointer; z-index: 100; }
+        .cake-body {
+            position: absolute; bottom: 0; width: 250px; height: 120px;
+            background: #f48fb1; border-radius: 20px;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.2), 0 10px 30px var(--accent);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .cake-body::before { content: ''; position: absolute; top: 0; width: 100%; height: 40px; background: #fce4ec; border-radius: 20px 20px 50% 50%; }
+        .cake-name { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #ad1457; z-index: 2; margin-top: 20px; }
+        .candle-row { position: absolute; top: -40px; width: 100%; display: flex; justify-content: center; gap: 15px; }
+        .candle { width: 12px; height: 45px; background: linear-gradient(to bottom, #ffd54f, #f48fb1); border-radius: 3px; position: relative; }
+        .flame {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            width: 12px; height: 20px; background: #ffeb3b; border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px #ffeb3b; animation: flicker 0.6s infinite alternate;
+        }
+        @keyframes flicker { 0% { transform: translateX(-50%) scale(1); } 100% { transform: translateX(-52%) scale(1.1); } }
+        .extinguished .flame { display: none; }
+
+        #cake-wish-area { margin-top: 40px; font-family: 'Dancing Script', cursive; font-size: 2rem; text-shadow: 0 0 15px var(--accent); }
+
+        /* --- GALLERY --- */
+        .gallery { display: flex; overflow-x: auto; padding: 50px 20px; gap: 30px; scrollbar-width: none; }
+        .polaroid { min-width: 260px; background: white; padding: 15px 15px 40px 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: rotate(-3deg); }
+        .polaroid:nth-child(even) { transform: rotate(3deg); }
+        .polaroid img { width: 100%; height: 300px; object-fit: cover; }
+
+        /* --- FINAL LETTER --- */
+        .letter-card {
+            max-width: 600px; margin: 100px auto; padding: 40px;
+            background: var(--card-bg); border-radius: 2px; border-left: 4px solid var(--accent);
+            font-family: 'Dancing Script', cursive; font-size: 1.4rem; line-height: 1.8; text-align: center;
+        }
+
+        /* --- VOLUME CONTROL --- */
+        #volume-wrapper {
+            position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+            background: rgba(0,0,0,0.6); padding: 10px; border-radius: 50px;
+            display: flex; align-items: center; gap: 10px; backdrop-filter: blur(5px);
+            border: 1px solid var(--accent); display: none;
+        }
+        #vol-slider { width: 80px; accent-color: var(--accent); cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="fw-canvas"></canvas>
+    <div id="heart-container"></div>
+
+    <audio id="song" loop><source src="music.mp3"></audio>
+    <audio id="celeb-song"><source src="celebration.mp3"></audio>
+
+    <div id="volume-wrapper">
+        <span>🎵</span>
+        <input type="range" id="vol-slider" min="0" max="1" step="0.1" value="1" oninput="adjustVolume(this.value)">
+    </div>
+
+    <div id="intro-screen">
+        <div class="intro-text" id="intro-typing"></div>
+        <button class="magical-btn" id="intro-btn" style="opacity:0;" onclick="showLock()">Begin Magic ✨</button>
+    </div>
+
+    <div id="lock-screen">
+        <div class="glass-box">
+            <h2 style="font-family: 'Playfair Display';">Welcome, Madam ji</h2>
+            <input type="text" id="pass-input" class="secret-input" placeholder="Enter Your Name">
+            <button class="magical-btn" onclick="unlock()">Access Heart ❤️</button>
+            <p id="hint" style="font-size: 0.7rem; color: var(--accent); margin-top: 15px;"></p>
+        </div>
+    </div>
+
+    <div id="main-app">
+        <section class="hero">
+            <p style="letter-spacing: 8px; font-size: 0.7rem; color: var(--accent);">FOR THE MOST BEAUTIFUL</p>
+            <h1 class="title-elegant">Madam ji</h1>
+            <p style="margin-top: 20px; opacity: 0.5; font-size: 0.8rem;">THODA SCROLL KARO NA</p>
+            <div class="hero-photo-container">
+                <img src="main-photo.jpg" alt="Madam Ji Photo">
+            </div>
+        </section>
+       
+        <section class="cake-section">
+            <div class="cake-container" id="cake-wrapper" onclick="celebrate()">
+                <div class="candle-row"><div class="candle"><div class="flame"></div></div><div class="candle"><div class="flame"></div></div><div class="candle"><div class="flame"></div></div><div class="candle"><div class="flame"></div></div><div class="candle"><div class="flame"></div></div></div>
+                <div class="cake-body"><div class="cake-name">Payal Ji</div></div>
+                <p id="cake-hint" style="position:absolute; bottom: -50px; width:100%; opacity: 0.6;">( CUT THE CAKE )</p>
+            </div>
+            <div id="cake-wish-area"></div>
+        </section>
+         
+        <!-- GALLERY -->
+        <h2 style="text-align: center; font-family: 'Playfair Display'; font-style: italic; font-size: 2.5rem;">Memories 🥹</h2>
+        <div class="gallery">
+            <div class="polaroid"><img src="photo1.jpg"></div><div class="polaroid"><img src="photo2.jpg"></div><div class="polaroid"><img src="photo3.jpg"></div><div class="polaroid"><img src="photo4.jpg"></div><div class="polaroid"><img src="photo5.jpg"></div><div class="polaroid"><img src="photo6.jpg"></div><div class="polaroid"><img src="photo7.jpg"></div><div class="polaroid"><img src="photo8.jpg"></div><div class="polaroid"><img src="photo9.jpg"></div><div class="polaroid"><img src="gif.gif"></div>
+        </div>
+
+        <div class="letter-card">
+            <p id="final-msg" style="min-height: 50px;"></p>
+            <br>
+            <button class="magical-btn" onclick="playVoiceAndType()">Hear My Voice 🎤</button>
+        </div>
+    </div>
+
+    <script>
+        const mainSong = document.getElementById('song');
+        const voiceAudio = new Audio('voice.mp3');
+        let userSetVolume = 1.0;
+        let typingInterval;
+        let done = false;
+
+        setInterval(() => {
+            const h = document.createElement('div'); h.classList.add('heart'); h.innerHTML = '❤';
+            h.style.left = Math.random() * 100 + 'vw';
+            document.getElementById('heart-container').appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }, 400);
+
+        const text = "Hi Payal Ji...<br>Aaj ka din mere liye ek khoobsurat khwab jaisa hai...<br>Kyuki aaj aapka janamdin hai 💖";
+        let i = 0;
+        function typeIntro() {
+            if(i < text.length) {
+                let char = text.charAt(i);
+                document.getElementById('intro-typing').innerHTML += (char === '<') ? (i+=3, '<br>') : char;
+                i++; setTimeout(typeIntro, 60);
+            } else { document.getElementById('intro-btn').style.opacity = '1'; }
+        }
+        window.onload = typeIntro;
+
+        function showLock() { document.getElementById('intro-screen').style.display = 'none'; document.getElementById('lock-screen').style.display = 'flex'; }
+        function unlock() {
+            let pass = document.getElementById('pass-input').value.toLowerCase();
+            if(pass.includes('payal')) {
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                document.getElementById('volume-wrapper').style.display = 'flex';
+                mainSong.play();
+            } else { document.getElementById('hint').innerText = "HINT: TUMHARA NAAM HI KEY HAI ✨"; }
+        }
+
+        function adjustVolume(val) { userSetVolume = val; mainSong.volume = val; }
+
+        function playVoiceAndType() {
+            clearInterval(typingInterval);
+            document.getElementById('final-msg').innerHTML = "";
+            mainSong.volume = 0.1;
+            voiceAudio.currentTime = 0;
+            voiceAudio.play();
+
+            const msg = "Happy Birthday Madam Ji 🥺❤️🎂 Aaj ka din mere liye bahut special hai, kyunki aaj tum iss duniya me aayi thi 💖 Sach bolu… to tum sirf meri gf nahi ho, tum meri duniya ho ❤️ Main jaanta hu kabhi kabhi main galti kar deta hu… aur shayad aapko hurt bhi karta hu 😔 Par dil se bol raha hu… main tumse bahut zyada pyaar karta hu 🥺 tumhari smile meri sabse badi happiness hai 😊 Aur tumhara naraz hona… meri sabse badi problem 💔 Main bas itna chahta hu ki tum hamesha khush raho… chahe uske liye mujhe kuch bhi karna pade ❤️ Thank you meri life me aane ke liye… Thank you mujhe itna special feel karane ke liye 💖 I Love You Madam Ji 🥺❤️ Happy Birthday once again 🎂✨";
+            
+            let m = 0;
+            // TYPING SPEED: Changed to 95ms for slower, more natural sync.
+            typingInterval = setInterval(() => {
+                if(m < msg.length) {
+                    document.getElementById('final-msg').innerHTML += msg.charAt(m);
+                    m++;
+                } else {
+                    clearInterval(typingInterval);
+                }
+            }, 95); 
+
+            voiceAudio.onended = () => { mainSong.volume = userSetVolume; };
+        }
+
+        function startPartyDecor() {
+            const colors = ['#ff4d6d', '#ff85a1', '#ffd700', '#4dabff'];
+            for(let i=0; i<30; i++) {
+                setTimeout(() => {
+                    const b = document.createElement('div'); b.className = 'balloon';
+                    b.style.left = Math.random() * 100 + 'vw';
+                    b.style.backgroundColor = colors[Math.floor(Math.random()*4)];
+                    document.body.appendChild(b);
+                    setTimeout(() => b.remove(), 8000);
+                }, i * 250);
+            }
+        }
+
+        function celebrate() {
+            if(done) return;
+            done = true;
+            document.getElementById('cake-wrapper').classList.add('extinguished');
+            mainSong.volume = 0.2;
+            document.getElementById('celeb-song').play();
+            document.getElementById('cake-hint').style.display = 'none';
+            startFireworks(); startPartyDecor();
+            
+            const wish = "Happy Birthday Madam Ji 🥺❤️🎂\nAap meri life ki sabse pyari feeling ho 💖 Aapke bina sab kuch adhura lagta hai… Bas hamesha aise hi mere saath rehna ❤️ I Love You forever ♾️ 🥺✨";
+            let k = 0;
+            function typeWish() {
+                if(k < wish.length) {
+                    let char = wish.charAt(k);
+                    document.getElementById('cake-wish-area').innerHTML += (char === '\n') ? '<br>' : char;
+                    k++; setTimeout(typeWish, 60);
+                }
+            }
+            typeWish();
+        }
+
+        function startFireworks() {
+            const canvas = document.getElementById('fw-canvas'); const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            let particles = [];
+            for(let i=0; i<150; i++) {
+                particles.push({x: canvas.width/2, y: canvas.height/2, vx: (Math.random()-0.5)*20, vy: (Math.random()-0.5)*20, c: `hsl(${Math.random()*360}, 100%, 60%)`, life: 1.0});
+            }
+            function draw() {
+                ctx.clearRect(0,0,canvas.width, canvas.height);
+                particles.forEach((p, index) => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life -= 0.008;
+                    if(p.life <= 0) particles.splice(index, 1);
+                    else { ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2); ctx.fill(); }
+                });
+                if(particles.length > 0) requestAnimationFrame(draw);
+            }
+            draw();
+        }
+    </script>
+</body>
+</html>
